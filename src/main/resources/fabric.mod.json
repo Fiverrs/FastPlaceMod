@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "fastplace",
+  "version": "${version}",
+  "name": "Fast Place",
+  "description": "Removes the right-click repeat delay while you hold a block, so held-down placing happens every tick. Uses the normal click path; no custom packets.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "mixins": [
+    {
+      "config": "fastplace.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25"
+  }
+}

@@ -49,7 +49,7 @@ public final class FastPlace {
         LocalPlayer player = mc.player;
         ClientLevel level = mc.level;
 
-        if (player == null || level == null || mc.screen != null) {
+if (player == null || level == null || mc.gui.screen() != null) {
             return false;
         }
         if (player.isUsingItem()) {

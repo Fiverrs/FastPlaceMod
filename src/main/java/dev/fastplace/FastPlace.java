@@ -39,9 +39,7 @@ public final class FastPlace {
             Blocks.NOTE_BLOCK,
             Blocks.REPEATER,
             Blocks.COMPARATOR,
-            Blocks.CAKE,
-            Blocks.RESPAWN_ANCHOR,
-            Blocks.OBSIDIAN
+            Blocks.CAKE
     );
 
     private FastPlace() {
@@ -57,10 +55,13 @@ if (player == null || level == null || mc.gui.screen() != null) {
         if (player.isUsingItem()) {
             return false;
         }
-        // Only when the main-hand item is a placeable block.
-        if (!(player.getMainHandItem().getItem() instanceof BlockItem)) {
-            return false;
-        }
+      // Only when the main-hand item is a placeable block (but not obsidian or respawn anchors).
+if (!(player.getMainHandItem().getItem() instanceof BlockItem held)) {
+    return false;
+}
+if (held.getBlock() == Blocks.OBSIDIAN || held.getBlock() == Blocks.RESPAWN_ANCHOR) {
+    return false;
+}
         // Only when the crosshair is on a block face.
         if (!(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) {
             return false;

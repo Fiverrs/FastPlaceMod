@@ -39,7 +39,9 @@ public final class FastPlace {
             Blocks.NOTE_BLOCK,
             Blocks.REPEATER,
             Blocks.COMPARATOR,
-            Blocks.CAKE
+            Blocks.CAKE,
+            Blocks.RESPAWN_ANCHOR,
+            Blocks.OBSIDIAN
     );
 
     private FastPlace() {

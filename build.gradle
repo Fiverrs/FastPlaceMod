@@ -9,10 +9,21 @@ base {
     archivesName = project.archives_base_name
 }
 
+repositories {
+    maven {
+        name = "Terraformers"
+        url = "https://maven.terraformersmc.com/"
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    // Fabric API is intentionally not used: this mod is a single mixin.
+
+    // Mod Menu is only needed to compile the config-button hook. It is NOT required at runtime.
+    compileOnly("com.terraformersmc:modmenu:${project.modmenu_version}") {
+        transitive = false
+    }
 }
 
 processResources {
